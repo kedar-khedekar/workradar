@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkRadar</title>
+<meta name="claude:search" content="A daily work overview app for engineering managers. Shows a short AI summary, what needs attention, who is blocked, top work and what happened today, with a ranked feed, search, item details, and assign, mark done and snooze actions. Uses made-up team data. Looks like a light instrument panel with one orange accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/><circle class="dot" cx="16.6" cy="7.4" r="2.6"/></svg>WorkRadar</a>
+  <nav aria-label="Main"><a href="#today">Today</a><a href="#feed">Priority feed</a><a href="#search">Search</a></nav>
+  <details class="demo"><summary>Demo controls</summary>
+    <div class="panel">
+      <label for="d-time">Time of day</label>
+      <select id="d-time"><option value="0,10:30">Today 10:30</option><option value="0,15:00">Today 15:00</option><option value="1,09:30">Tomorrow 09:30</option></select>
+      <label for="d-scene">Situation</label>
+      <select id="d-scene"><option value="normal">Everything working</option><option value="stale">GitHub stopped syncing</option><option value="offline">All tools offline</option><option value="empty">No open work</option></select>
+      <button class="btn" data-act="reset">Reset demo</button>
+      <p>All people and work items here are made up.</p>
+    </div></details>
+</header>
+<div id="banner" role="status"></div>
+<main id="main" tabindex="-1"></main>
+<div id="menu" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/brief.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
